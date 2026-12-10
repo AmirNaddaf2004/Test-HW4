@@ -141,7 +141,7 @@ public class CourseEnrollment {
     }
 
     private void promoteNextWaitlisted() {
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">        while (!waitlist.isEmpty()) {</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">        while (!waitlist.isEmpty()) {</span>
 <span class="fc" id="L145">            String nextId = waitlist.removeFirst();</span>
 <span class="fc" id="L146">            EnrollmentRecord next = records.get(nextId);</span>
 <span class="pc bpc" id="L147" title="2 of 4 branches missed.">            if (next != null &amp;&amp; next.status == Status.WAITLISTED) {</span>
@@ -150,12 +150,12 @@ public class CourseEnrollment {
 <span class="fc" id="L150">                return;</span>
             }
 <span class="nc" id="L152">        }</span>
-<span class="nc" id="L153">    }</span>
+<span class="fc" id="L153">    }</span>
 
     private int activeEnrollmentCount() {
 <span class="fc" id="L156">        int count = 0;</span>
 <span class="fc bfc" id="L157" title="All 2 branches covered.">        for (EnrollmentRecord record : records.values()) {</span>
-<span class="pc bpc" id="L158" title="1 of 6 branches missed.">            if (record.status == Status.PENDING_PAYMENT || record.status == Status.ENROLLED</span>
+<span class="fc bfc" id="L158" title="All 6 branches covered.">            if (record.status == Status.PENDING_PAYMENT || record.status == Status.ENROLLED</span>
 <span class="fc" id="L159">                    || record.status == Status.LOCKED) count++;</span>
 <span class="fc" id="L160">        }</span>
 <span class="fc" id="L161">        return count;</span>

@@ -1,0 +1,37 @@
+{
+  "junit_executions": 12,
+  "failures": 0,
+  "jacoco": {
+    "INSTRUCTION": {
+      "missed": 18,
+      "covered": 725
+    },
+    "BRANCH": {
+      "missed": 12,
+      "covered": 90
+    },
+    "LINE": {
+      "missed": 3,
+      "covered": 130
+    },
+    "COMPLEXITY": {
+      "missed": 13,
+      "covered": 72
+    },
+    "METHOD": {
+      "missed": 1,
+      "covered": 33
+    },
+    "CLASS": {
+      "missed": 0,
+      "covered": 8
+    }
+  },
+  "pitest": {
+    "KILLED": 131,
+    "SURVIVED": 39,
+    "NO_COVERAGE": 2
+  },
+  "mutation_score": 0.7616279069767442,
+  "test_strength": 0.7705882352941177
+}
