@@ -153,6 +153,18 @@ class BlackBoxEnrollmentTest {
     }
 
     @Test
+    void transitionPair_RelockThenRejectPaymentBeforeNewDeadline() {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        e.register(new Participant("P", 25, 0, false, false), 100);
+        for (int i = 0; i < 3; i++) e.pay("P", false, 100);
+        assertEquals(CourseEnrollment.PaymentResult.LOCKED, e.pay("P", false, 115)); // T9
+        assertEquals(130, e.getLockedUntil("P"));
+        assertEquals(CourseEnrollment.PaymentResult.LOCKED, e.pay("P", true, 129)); // T7
+        assertEquals(4, e.getFailedAttempts("P"));
+        assertEquals(CourseEnrollment.Status.LOCKED, e.getStatus("P"));
+    }
+
+    @Test
     void input_NullsAndTrimmedIdentifiers() {
         CourseEnrollment e = new CourseEnrollment(1, 1000, false);
         assertThrows(NullPointerException.class, () -> new Participant(null, 25, 0, false, false));
@@ -234,7 +246,8 @@ class BlackBoxEnrollmentTest {
     @CsvSource({
             "-1, REJECTED",
             "0, PAYMENT_REQUIRED",
-            "1, PAYMENT_REQUIRED"
+            "1, PAYMENT_REQUIRED",
+            "2, PAYMENT_REQUIRED"
     })
     void register_CompletedCoursesBoundaries(int completedCourses, CourseEnrollment.RegistrationResult expected) {
         CourseEnrollment enrollment = new CourseEnrollment(2, 1000, false);
