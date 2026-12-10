@@ -86,12 +86,17 @@ baseline tests and historical reports under `reports/baseline/` are unchanged.
 | Baseline + blackbox + whitebox | 117 | 131/133 | 96/102 | 154/172 |
 | All packages | 129 | 132/133 | 100/102 | 169/172 |
 
+The middle row is the run after assignment parts 1 and 2, before adding the
+targeted tests in `mutation/`. It includes the unchanged baseline together
+with `blackbox/` and `whitebox/`, as requested in section 3-1 of the assignment.
+
 The three remaining mutants are equivalent under the public API invariants
 explained in the report. The final mutation score and test strength are both
 98.26%. All JUnit executions pass. Parameterized invocations count separately.
 
 - Final coverage: [JaCoCo](reports/final/jacoco/index.html)
 - Final mutations: [PITest](reports/final/pitest/index.html)
+- Final results by class: [PITest class summary](reports/final/pitest/edu.university.enrollment/index.html)
 - Intermediate measurements: `reports/structural/`
 - Independent baseline rerun: `reports/recheck/baseline/`
 - Machine-readable counts: each stage's `summary.json`
