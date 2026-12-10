@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,graphicx,xcolor,listings,fancyhdr,enumitem}
+\usepackage[unicode,colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\usepackage{xepersian}
+\settextfont[Path=fonts/,BoldFont=Amiri-Bold.ttf]{Amiri-Regular.ttf}
+\setlatintextfont{Latin Modern Roman}
+\setmonofont[AutoFakeBold=1.5]{Latin Modern Mono}
+\XeTeXgenerateactualtext=1
+\linespread{1.13}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=1pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small تمرین چهارم آزمون نرم‌افزار}
+\fancyhead[L]{\small\lr{Course Enrollment}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\lstset{language=Java,basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},numbers=left,
+numberstyle=\tiny,numbersep=6pt,xleftmargin=10pt,aboveskip=5pt,belowskip=5pt}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\lr{\small\nolinkurl{#1}}}
+\newcommand{\sect}[1]{\par{\large\bfseries #1}\par\smallskip}
+\newcommand{\sub}[1]{\par\textbf{#1}\par}
+\newcommand{\shot}[2]{\IfFileExists{figures/#1}{\begin{center}\includegraphics[width=\linewidth,height=195mm,keepaspectratio]{figures/#1}\end{center}}{\begin{center}\fbox{\parbox[c][180mm][c]{0.9\linewidth}{\centering\Large #2\par\vspace{8mm}\normalsize تصویر دست‌کشیده هنوز اضافه نشده است.\par این نسخه تا درج عکس واقعی، آمادهٔ تحویل نیست.}}\end{center}}}
