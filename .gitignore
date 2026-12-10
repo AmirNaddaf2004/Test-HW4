@@ -7,3 +7,6 @@ tmp/
 report/build/
 *.dump
 *.dumpstream
+/local-guides/
+/Slides/
+/SWT-Fall04/

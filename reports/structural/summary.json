@@ -1,5 +1,5 @@
 {
-  "junit_executions": 114,
+  "junit_executions": 117,
   "failures": 0,
   "jacoco": {
     "INSTRUCTION": {
@@ -28,10 +28,10 @@
     }
   },
   "pitest": {
-    "KILLED": 152,
-    "SURVIVED": 18,
+    "KILLED": 154,
+    "SURVIVED": 16,
     "NO_COVERAGE": 2
   },
-  "mutation_score": 0.8837209302325582,
-  "test_strength": 0.8941176470588236
+  "mutation_score": 0.8953488372093024,
+  "test_strength": 0.9058823529411765
 }

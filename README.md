@@ -83,8 +83,8 @@ baseline tests and historical reports under `reports/baseline/` are unchanged.
 | Suite | JUnit executions | JaCoCo lines | JaCoCo branches | PIT mutations killed |
 | --- | ---: | ---: | ---: | ---: |
 | Original baseline | 12 | 130/133 | 90/102 | 131/172 |
-| Baseline + blackbox + whitebox | 114 | 131/133 | 96/102 | 152/172 |
-| All packages | 126 | 132/133 | 100/102 | 169/172 |
+| Baseline + blackbox + whitebox | 117 | 131/133 | 96/102 | 154/172 |
+| All packages | 129 | 132/133 | 100/102 | 169/172 |
 
 The three remaining mutants are equivalent under the public API invariants
 explained in the report. The final mutation score and test strength are both
@@ -106,10 +106,11 @@ Its editable source is `report/main.tex`; compile it with XeLaTeX and XePersian.
 The included Amiri fonts are distributed under their OFL license.
 
 **The report is still awaiting the two actual handwritten diagrams.** Pages 4
-and 5 contain explicit placeholders. The separate
-[drawing guide](report/drawing-guide.pdf) gives the node numbers, arrows,
-guards, actions and photo instructions. Reference images are not substitutes
-for drawings made on paper.
+and 5 contain explicit placeholders. The CFG uses numbered circular nodes and
+double circles for returns. The FSM shows the payment failure counter as three
+substates inside PENDING_PAYMENT, matching the state refinement used in the
+lectures. Its two internal failure arrows are the two cases of transition T5.
+Only the actual handwritten photographs belong in the submitted report.
 
 Place the reviewed photographs at:
 
@@ -146,7 +147,7 @@ under ignored `tmp/`, `target/` and `report/build/`.
 
 If tests or PIT settings change, rerun measurements and update the report's
 counts and actual PIT summary screenshot before building the PDF. The reported
-126-test division-order counterexample deliberately documents the current
+129-test division-order counterexample deliberately documents the current
 suite's limitation; it is not a claim that the suite detects every fault.
 
 ## 8. Submission

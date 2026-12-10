@@ -1,4 +1,4 @@
-"""Compile the Persian report and drawing guide with XeLaTeX."""
+"""Compile the Persian assignment report with XeLaTeX."""
 from pathlib import Path
 import re
 import shutil
@@ -32,4 +32,3 @@ def build(name, destination):
 
 if __name__ == "__main__":
     build("main", "report.pdf")
-    build("drawing-guide", "report/drawing-guide.pdf")
