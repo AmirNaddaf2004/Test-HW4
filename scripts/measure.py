@@ -60,7 +60,7 @@ def main():
                 raise SystemExit("Report destination escaped stage folder")
             if target.exists():
                 shutil.rmtree(target)
-            shutil.copytree(source, target)
+            shutil.copytree(source, target, ignore=shutil.ignore_patterns("*.dump", "*.dumpstream"))
         data = summarize(folder)
         (folder / "summary.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         print(stage, json.dumps(data), flush=True)

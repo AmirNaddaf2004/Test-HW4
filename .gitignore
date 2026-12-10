@@ -5,3 +5,5 @@ target/
 .DS_Store
 tmp/
 report/build/
+*.dump
+*.dumpstream
