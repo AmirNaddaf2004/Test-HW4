@@ -102,8 +102,9 @@ PIT's bytecode-level mutation set even when the Java source is unchanged.
 ## 6. Report and Handwritten Diagrams
 
 The assignment report is [report.pdf](report.pdf) at the repository root.
-Its editable source is `report/main.tex`; compile it with XeLaTeX and XePersian.
-The included Amiri fonts are distributed under their OFL license.
+It is typeset in LaTeX with the same Amiri font used for the previous report.
+Only the report PDF is versioned; its LaTeX source, fonts and build files are
+kept in the local workspace.
 
 **The report is still awaiting the two actual handwritten diagrams.** Pages 4
 and 5 contain explicit placeholders. The CFG uses numbered circular nodes and
@@ -112,12 +113,7 @@ substates inside PENDING_PAYMENT, matching the state refinement used in the
 lectures. Its two internal failure arrows are the two cases of transition T5.
 Only the actual handwritten photographs belong in the submitted report.
 
-Place the reviewed photographs at:
-
-```text
-report/figures/fsm-handwritten.jpg
-report/figures/cfg-handwritten.jpg
-```
+The reviewed photographs will be included in the PDF when they are ready.
 
 The original raw EP/BVA table and FSM response from the baseline AI session
 were not retained. The report states this limitation and criticizes only the
@@ -125,15 +121,12 @@ available tests, without reconstructing an alleged original response.
 
 ## 7. Reproduce the Review
 
-The scripts use Python 3's standard library. Maven and JDK must be on PATH;
-building PDFs additionally needs XeLaTeX, XePersian and the packages in
-`report/preamble.tex`.
+The scripts use Python 3's standard library. Maven and JDK must be on PATH.
 
 ```powershell
 python scripts/measure.py all
 python scripts/check_analysis.py
 python scripts/check_challenges.py
-python scripts/build_report.py
 ```
 
 `measure.py` runs isolated clean builds for the three suites. It preserves
@@ -143,7 +136,7 @@ checks starter-code hashes, baseline immutability, all 16 edge pairs, the
 nine-path minimum, CACC pairs and the selected mutation identities.
 `check_challenges.py` runs the two conceptual counterexamples in temporary
 copies; it never edits the production sources. Build and diagnostic files stay
-under ignored `tmp/`, `target/` and `report/build/`.
+under ignored `tmp/`, `target/` and `report/`.
 
 If tests or PIT settings change, rerun measurements and update the report's
 counts and actual PIT summary screenshot before building the PDF. The reported
@@ -153,7 +146,7 @@ suite's limitation; it is not a claim that the suite detects every fault.
 ## 8. Submission
 
 After adding and checking both handwritten photographs, commit the completed
-`report.pdf` and the report sources. Submit the repository URL and the full
+`report.pdf`. Submit the repository URL and the full
 hash of the final commit to eLearn. One team member submits for the group.
 Keep the repository private through 1405/09/24 and make it public afterward,
 as required by the assignment. The submitted commit must precede the deadline.
