@@ -74,3 +74,86 @@ The PITest HTML report is generated at:
 ```text
 target/pit-reports/index.html
 ```
+
+## 5. Reviewed Results
+
+The production classes match the official starter repository. The original AI
+baseline tests and historical reports under `reports/baseline/` are unchanged.
+
+| Suite | JUnit executions | JaCoCo lines | JaCoCo branches | PIT mutations killed |
+| --- | ---: | ---: | ---: | ---: |
+| Original baseline | 12 | 130/133 | 90/102 | 131/172 |
+| Baseline + blackbox + whitebox | 114 | 131/133 | 96/102 | 152/172 |
+| All packages | 126 | 132/133 | 100/102 | 169/172 |
+
+The three remaining mutants are equivalent under the public API invariants
+explained in the report. The final mutation score and test strength are both
+98.26%. All JUnit executions pass. Parameterized invocations count separately.
+
+- Final coverage: [JaCoCo](reports/final/jacoco/index.html)
+- Final mutations: [PITest](reports/final/pitest/index.html)
+- Intermediate measurements: `reports/structural/`
+- Independent baseline rerun: `reports/recheck/baseline/`
+- Machine-readable counts: each stage's `summary.json`
+
+Use a clean build for comparisons. Stale incremental class files can change
+PIT's bytecode-level mutation set even when the Java source is unchanged.
+
+## 6. Report and Handwritten Diagrams
+
+The assignment report is [report.pdf](report.pdf) at the repository root.
+Its editable source is `report/main.tex`; compile it with XeLaTeX and XePersian.
+The included Amiri fonts are distributed under their OFL license.
+
+**The report is still awaiting the two actual handwritten diagrams.** Pages 4
+and 5 contain explicit placeholders. The separate
+[drawing guide](report/drawing-guide.pdf) gives the node numbers, arrows,
+guards, actions and photo instructions. Reference images are not substitutes
+for drawings made on paper.
+
+Place the reviewed photographs at:
+
+```text
+report/figures/fsm-handwritten.jpg
+report/figures/cfg-handwritten.jpg
+```
+
+The original raw EP/BVA table and FSM response from the baseline AI session
+were not retained. The report states this limitation and criticizes only the
+available tests, without reconstructing an alleged original response.
+
+## 7. Reproduce the Review
+
+The scripts use Python 3's standard library. Maven and JDK must be on PATH;
+building PDFs additionally needs XeLaTeX, XePersian and the packages in
+`report/preamble.tex`.
+
+```powershell
+python scripts/measure.py all
+python scripts/check_analysis.py
+python scripts/check_challenges.py
+python scripts/build_report.py
+```
+
+`measure.py` runs isolated clean builds for the three suites. It preserves
+the historical baseline, replaces generated final reports only after a
+successful run and saves a fresh baseline rerun separately. `check_analysis.py`
+checks starter-code hashes, baseline immutability, all 16 edge pairs, the
+nine-path minimum, CACC pairs and the selected mutation identities.
+`check_challenges.py` runs the two conceptual counterexamples in temporary
+copies; it never edits the production sources. Build and diagnostic files stay
+under ignored `tmp/`, `target/` and `report/build/`.
+
+If tests or PIT settings change, rerun measurements and update the report's
+counts and actual PIT summary screenshot before building the PDF. The reported
+126-test division-order counterexample deliberately documents the current
+suite's limitation; it is not a claim that the suite detects every fault.
+
+## 8. Submission
+
+After adding and checking both handwritten photographs, commit the completed
+`report.pdf` and the report sources. Submit the repository URL and the full
+hash of the final commit to eLearn. One team member submits for the group.
+Keep the repository private through 1405/09/24 and make it public afterward,
+as required by the assignment. The submitted commit must precede the deadline.
+No separate code ZIP is requested in the assignment.
