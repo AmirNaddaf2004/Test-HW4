@@ -9,6 +9,25 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WhiteBoxEnrollmentTest {
 
+    // Short-circuit CFG: 1..9 decisions, 10..16 returns (see report).
+    // P2: 1-2-11. The upper-bound age test alone cannot cover this path.
+    @Test
+    void cfg_Path9_AgeBelowMinimum() {
+        CourseEnrollment e = new CourseEnrollment(2, 1000, false);
+        assertEquals(CourseEnrollment.RegistrationResult.REJECTED,
+                e.register(new Participant("Y", 15, 0, false, false), 1));
+        assertEquals(java.util.List.of("REJECTED:Y:AGE_OUT_OF_RANGE"), e.getAuditLog());
+    }
+
+    // P7: 1-2-3-4-5-6-7-8-15 (the right side of || is skipped).
+    @Test
+    void cfg_Path10_NegativeScholarship() {
+        CourseEnrollment e = new CourseEnrollment(2, 1000, false);
+        assertEquals(CourseEnrollment.RegistrationResult.REJECTED,
+                e.register(new ScholarshipParticipant("S", 25, 0, false, false, -1, false), 1));
+        assertEquals(java.util.List.of("REJECTED:S:INVALID_SCHOLARSHIP"), e.getAuditLog());
+    }
+
     // =========================================================================
     // Part 2-1: CFG & Edge-Pair Coverage for validateParticipant (TARGET: CFG)
     // =========================================================================
