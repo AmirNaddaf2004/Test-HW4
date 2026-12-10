@@ -12,6 +12,61 @@ import static org.junit.jupiter.api.Assertions.*;
 class MutationKillingTest {
 
     @Test
+    void waiverFalse_IsObservableAndDoesNotBypassAdvancedPrerequisite() {
+        ScholarshipParticipant p = new ScholarshipParticipant("S", 25, 0, false, false, 20, false);
+        assertFalse(p.hasPrerequisiteWaiver());
+        assertFalse(p.satisfiesCoursePrerequisite(true));
+        CourseEnrollment e = new CourseEnrollment(1, 1000, true);
+        assertEquals(CourseEnrollment.RegistrationResult.REJECTED, e.register(p, 1));
+        assertEquals(List.of("REJECTED:S:PREREQUISITE"), e.getAuditLog());
+    }
+
+    @Test
+    void placementFalse_WithHistoryDoesNotEarnLoyaltyDiscount() {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        assertEquals(850, e.calculatePayableAmount(new Participant("P", 25, 1, false, false)));
+    }
+
+    @Test
+    void cancelledAndRejectedRecords_DoNotReserveCapacity() {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        assertEquals(CourseEnrollment.RegistrationResult.REJECTED,
+                e.register(new Participant("BAD", 15, 0, false, false), 1));
+        assertEquals(CourseEnrollment.RegistrationResult.PAYMENT_REQUIRED,
+                e.register(new Participant("P", 25, 0, false, false), 2));
+        assertEquals(CourseEnrollment.CancelResult.CANCELLED, e.cancel("P"));
+        assertEquals(CourseEnrollment.RegistrationResult.PAYMENT_REQUIRED,
+                e.register(new Participant("NEXT", 25, 0, false, false), 3));
+        assertEquals(List.of("REJECTED:BAD:AGE_OUT_OF_RANGE", "PAYMENT_REQUIRED:P:950:2",
+                "CANCELLED:P", "PAYMENT_REQUIRED:NEXT:950:3"), e.getAuditLog());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.EnumSource(value = CourseEnrollment.Status.class,
+            names = {"PENDING_PAYMENT", "ENROLLED", "LOCKED"})
+    void eachActiveStatus_ReservesASeat(CourseEnrollment.Status status) {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        e.register(new Participant("P", 25, 0, false, false), 1);
+        if (status == CourseEnrollment.Status.ENROLLED) e.pay("P", true, 1);
+        if (status == CourseEnrollment.Status.LOCKED)
+            for (int i = 0; i < 3; i++) e.pay("P", false, 1);
+        assertEquals(status, e.getStatus("P"));
+        assertEquals(CourseEnrollment.RegistrationResult.WAITLISTED,
+                e.register(new Participant("NEXT", 25, 0, false, false), 2));
+        assertEquals(List.of("NEXT"), e.getWaitlistSnapshot());
+    }
+
+    @Test
+    void refundWithEmptyWaitlist_DoesNotTryToRemoveAnElement() {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        e.register(new Participant("P", 25, 0, false, false), 1);
+        e.pay("P", true, 1);
+        assertEquals(CourseEnrollment.CancelResult.REFUNDED, e.cancel("P"));
+        assertEquals(List.of("PAYMENT_REQUIRED:P:950:1", "PAYMENT_ACCEPTED:P", "REFUNDED:P"), e.getAuditLog());
+        assertTrue(e.getWaitlistSnapshot().isEmpty());
+    }
+
+    @Test
     void constructor_InvalidArguments_ThrowsExceptions() {
         assertThrows(IllegalArgumentException.class, () -> new CourseEnrollment(0, 1000, false));
         assertThrows(IllegalArgumentException.class, () -> new CourseEnrollment(1, -1, false));
