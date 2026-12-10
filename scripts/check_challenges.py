@@ -1,5 +1,6 @@
 """Run the report's counterexamples in temporary copies, never in src/main."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import tempfile
@@ -55,10 +56,11 @@ public class Probe {
         assert outputs["weak"] == ["0", "950", "190"]
         assert outputs["division_order"] == ["0", "750", "194"]
         result = run([shutil.which("mvn"), "-o", "-B", "-ntp", "clean", "test"], copy)
-        assert "Tests run: 126, Failures: 0, Errors: 0" in result
+        expected = json.loads((ROOT / "reports/final/summary.json").read_text(encoding="utf-8"))["junit_executions"]
+        assert f"Tests run: {expected}, Failures: 0, Errors: 0" in result
         (destination / "division-order.log").write_text(result, encoding="utf-8")
         print("PASS: weak/strong outputs", outputs)
-        print("PASS: all 126 final tests accept the hypothetical division-order fault")
+        print(f"PASS: all {expected} final tests accept the hypothetical division-order fault")
         print("Production sources were not edited.")
 
 

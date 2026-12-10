@@ -13,6 +13,26 @@ import static org.junit.jupiter.api.Assertions.*;
 class BlackBoxEnrollmentTest {
 
     @ParameterizedTest
+    @ValueSource(ints = {0, 1, 2})
+    void pendingSubstates_DuplicateRegisterThenCancel(int failed) {
+        CourseEnrollment e = new CourseEnrollment(1, 1000, false);
+        Participant p = new Participant("P", 25, 0, false, false);
+        e.register(p, 100);
+        for (int i = 0; i < failed; i++) e.pay("P", false, 100);
+        java.util.List<String> before = java.util.List.copyOf(e.getAuditLog());
+
+        assertEquals(CourseEnrollment.RegistrationResult.ALREADY_PROCESSED, e.register(p, 101));
+        assertEquals(CourseEnrollment.Status.PENDING_PAYMENT, e.getStatus("P"));
+        assertEquals(failed, e.getFailedAttempts("P"));
+        assertEquals(before, e.getAuditLog());
+
+        assertEquals(CourseEnrollment.CancelResult.CANCELLED, e.cancel("P"));
+        assertEquals(CourseEnrollment.Status.CANCELLED, e.getStatus("P"));
+        assertEquals(failed, e.getFailedAttempts("P"));
+        assertEquals("CANCELLED:P", e.getAuditLog().get(before.size()));
+    }
+
+    @ParameterizedTest
     @ValueSource(booleans = {false, true})
     void register_BlacklistPartition(boolean blacklisted) {
         CourseEnrollment e = new CourseEnrollment(1, 1000, false);
