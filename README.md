@@ -106,14 +106,13 @@ It is typeset in LaTeX with the same Amiri font used for the previous report.
 Only the report PDF is versioned; its LaTeX source, fonts and build files are
 kept in the local workspace.
 
-**The report is still awaiting the two actual handwritten diagrams.** Pages 4
-and 5 contain explicit placeholders. The CFG uses numbered circular nodes and
-double circles for returns. The FSM shows the payment failure counter as three
-substates inside PENDING_PAYMENT, matching the state refinement used in the
-lectures. Its two internal failure arrows are the two cases of transition T5.
-Only the actual handwritten photographs belong in the submitted report.
-
-The reviewed photographs will be included in the PDF when they are ready.
+The report includes the reviewed handwritten photographs: the FSM transition
+legend on page 3, its diagram and notes on page 4, and the CFG on page 5.
+The CFG uses numbered circular nodes and double circles for returns. The FSM
+shows the payment failure counter as three substates inside PENDING_PAYMENT,
+matching the state refinement used in the lectures. Its two internal failure
+arrows are the two cases of transition T5. The handwriting is preserved; the
+typed captions clarify the lock boundary and capacity notation.
 
 The original raw EP/BVA table and FSM response from the baseline AI session
 were not retained. The report states this limitation and criticizes only the
@@ -145,8 +144,8 @@ suite's limitation; it is not a claim that the suite detects every fault.
 
 ## 8. Submission
 
-After adding and checking both handwritten photographs, commit the completed
-`report.pdf`. Submit the repository URL and the full
+The completed report and handwritten diagrams are included in `report.pdf`.
+Submit the repository URL and the full
 hash of the final commit to eLearn. One team member submits for the group.
 Keep the repository private through 1405/09/24 and make it public afterward,
 as required by the assignment. The submitted commit must precede the deadline.
